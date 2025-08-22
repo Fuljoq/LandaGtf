@@ -41,33 +41,53 @@ const TimeSlot = styled.p`
   text-align: center;
 `;
 
-const VideoContainer = styled.div`
+const TrainingContainer = styled.div`
   margin: 3rem 0;
   text-align: center;
 `;
 
-const VideoTitle = styled.h2`
-  margin-bottom: 1.5rem;
+const TrainingTitle = styled.h2`
+  margin: 2.5rem auto;
   color: #E9E9E9;
+  font-size: 2.5rem;
+  text-align: center;
+  width: 100%;
+  padding: 1rem 0;
 `;
 
-const VideoGrid = styled.div`
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+const TrainingGrid = styled.div`
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 2rem;
   margin-top: 1.5rem;
 `;
 
-const VideoWrapper = styled.div`
+const TrainingButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   width: 100%;
-  max-width: 325px;
-  margin: 0 auto;
+  max-width: 400px;
+  padding: 1.5rem 2rem;
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(45deg, #ff4d4d, #f9cb28);
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
   
-  iframe {
-    width: 100%;
-    aspect-ratio: 9/16;
-    border-radius: 8px;
-    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+  }
+  
+  &:active {
+    transform: translateY(0);
   }
 `;
 
@@ -127,54 +147,26 @@ const Classes: React.FC = () => {
           </ScheduleDay>
         </ScheduleContainer>
 
-        <VideoContainer>
-          <VideoTitle>Nuestros Videos</VideoTitle>
-          <VideoGrid>
-            <div>
-              <VideoWrapper>
-                <blockquote 
-                  className="tiktok-embed" 
-                  cite="https://www.tiktok.com/@landa_gtf/video/7499590118999641399"
-                  data-video-id="7499590118999641399"
-                >
-                  <section>
-                    <a 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      title="@landa_gtf" 
-                      href="https://www.tiktok.com/@landa_gtf"
-                    >
-                      @landa_gtf
-                    </a>
-                    <p>¡Entrenamiento en acción! 💥 #Taekwondo #Entrenamiento</p>
-                  </section>
-                </blockquote>
-              </VideoWrapper>
-            </div>
+        <TrainingContainer>
+          <TrainingTitle>Nuestros Entrenamientos</TrainingTitle>
+          <TrainingGrid>
+            <TrainingButton 
+              href="https://www.tiktok.com/@landa_gtf/video/7499590118999641399" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              Entrenamiento 1
+            </TrainingButton>
             
-            <div>
-              <VideoWrapper>
-                <blockquote 
-                  className="tiktok-embed" 
-                  cite="https://www.tiktok.com/@landa_gtf/video/7504422996199623991"
-                  data-video-id="7504422996199623991"
-                >
-                  <section>
-                    <a 
-                      target="_blank" 
-                      rel="noopener noreferrer"
-                      title="@landa_gtf" 
-                      href="https://www.tiktok.com/@landa_gtf"
-                    >
-                      @landa_gtf
-                    </a>
-                    <p>Más acción del entrenamiento 💪 #Taekwondo #Deporte</p>
-                  </section>
-                </blockquote>
-              </VideoWrapper>
-            </div>
-          </VideoGrid>
-        </VideoContainer>
+            <TrainingButton 
+              href="https://www.tiktok.com/@landa_gtf/video/7504422996199623991" 
+              target="_blank" 
+              rel="noopener noreferrer"
+            >
+              Entrenamiento 2
+            </TrainingButton>
+          </TrainingGrid>
+        </TrainingContainer>
       </Section>
     </Container>
   );
